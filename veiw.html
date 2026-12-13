@@ -486,6 +486,7 @@
           const profileTumbler = entry.profileTumbler;
           const delayTumbler = entry.delayTumbler;
           const isRedpoly = type === 'Краснополь';
+          const ammoName = entry.ammoName || '';
           const isManual = !!(entry.manualValues && entry.manualValues.length > 0);
 
           let manualHtml = '';
@@ -509,6 +510,11 @@
                 <span class="weapon-name"><i class="fas fa-crosshairs"></i> ${weapon}</span>
                 <span class="badge">${type}</span>
               </div>
+              ${(!isManual && ammoName) ? `
+              <div class="detail-item" style="--row-idx:0">
+                <span class="label"><i class="fas fa-bomb"></i> Снаряд</span>
+                <span class="value odo-val">${ammoName}</span>
+              </div>` : ''}
               ${manualHtml}
               ${isManual ? '' : `
               <div class="detail-item" style="--row-idx:1">
