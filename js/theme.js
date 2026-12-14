@@ -17,20 +17,19 @@ function applyDayNightTheme() {
     var night = computeNightState();
     var bodyEl = document.body;
 
-    // Плавный переход цветов в ОБЕ стороны (день <-> ночь):
-    // на время переключения добавляем body класс theme-switching,
-    // который включает замедленные transition у окон (см. css/night-theme.css).
-    // Без этого при снятии класса night-theme (переход в дневную тему)
-    // элементы перекрашиваются мгновенно.
+    // Add theme-switching class for instant transition, then toggle night-theme,
+    // then remove theme-switching after requestAnimationFrame
     if (bodyEl.classList.contains('night-theme') !== night) {
         bodyEl.classList.add('theme-switching');
-        clearTimeout(applyDayNightTheme._switchTimer);
-        applyDayNightTheme._switchTimer = setTimeout(function () {
+        bodyEl.classList.toggle('night-theme', night);
+        // Remove theme-switching after next animation frame to allow instant toggle
+        requestAnimationFrame(() => {
             bodyEl.classList.remove('theme-switching');
-        }, 1500);
+        });
+    } else {
+        // If no transition needed, just toggle directly
+        bodyEl.classList.toggle('night-theme', night);
     }
-
-    bodyEl.classList.toggle('night-theme', night);
 
     var nightEl = document.getElementById('bg-night');
     var dayEl   = document.getElementById('bg-day');

@@ -3418,7 +3418,7 @@ const ACCESS_LEVEL_PASSWORDS = {
 
 const ACCESS_LEVEL_COUNT = 4;
 const MAX_ACCESS_LEVEL = 4;
-const APP_VERSION = '9.4.0';
+const APP_VERSION = '9.4.1';
 
 class UpdateManager {
   constructor() {
@@ -11797,7 +11797,7 @@ const mortarData = {
 }
 
 ==================== FILE: C:\Users\Chanatri\Desktop\artballcalc-main\sw.js ====================
-const CACHE_NAME = 'artballcalc-v9.4.0';
+const CACHE_NAME = 'artballcalc-v9.4.1';
 const ASSETS = [
   './app.html',
   './veiw.html',
@@ -12427,7 +12427,7 @@ self.addEventListener('fetch', (e) => {
 
 ==================== FILE: C:\Users\Chanatri\Desktop\artballcalc-main\version.json ====================
 {
-  "version": "9.4.0",
+  "version": "9.4.1",
   "url": "https://raw.githubusercontent.com/chanatri1-stack/artballcalc/main/app.html",
   "changelog": "  "
 }

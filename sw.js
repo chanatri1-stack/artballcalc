@@ -1,4 +1,4 @@
-const CACHE_NAME = 'artballcalc-v9.4.0';
+const CACHE_NAME = 'artballcalc-v9.4.1';
 const ASSETS = [
   './app.html',
   './veiw.html',
