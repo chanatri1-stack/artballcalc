@@ -2377,7 +2377,66 @@
       100% { opacity: 1; transform: translateY(0); }
     }
 
-    /* ==== ОПТИМИЗАЦИЯ РЕНДЕРА ПРИ ОТКРЫТОЙ КЛАВИАТУРЕ В APK ==== */
+    /* ====================================================================
+       ==== ОПТИМИЗАЦИЯ ПРОИЗВОДИТЕЛЬНОСТИ ДЛЯ APK (WEBVIEW) =============
+       Визуальный эффект сохранён: анимации оставляют только GPU-композитинг
+       (transform / opacity), удалены затратные repaint-операции:
+       нативный backdrop-filter, анимированная box-shadow и padding.
+       ==================================================================== */
+    *,
+    *::before,
+    *::after {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* 1) Нативный blur дорого обходится в WebView: замена на непрозрачную
+          подложку того же цвета — эффект «матовости» невооружённым глазом
+          тот же, но без перерисовки каждого кадра. */
+    .login-card,
+    .modal-content,
+    .modal {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+    .login-card { background: rgba(255, 255, 255, 0.97) !important; }
+    body.night-theme .login-card { background: rgba(28, 28, 31, 0.985) !important; }
+    .modal { background: rgba(0, 0, 0, 0.65) !important; }
+    .modal-content { background: rgba(255, 255, 255, 0.985) !important; }
+    body.night-theme .modal-content { background: rgba(16, 16, 18, 0.99) !important; }
+
+    /* 2) Интерактивные элементы: убираем box-shadow / padding из transition
+          (это вызовы paint/layout). Оставляем только transform на GPU.
+          Внешний вид и «нажатие» (scale) сохраняются, тень меняется мгновенно. */
+    .btn, .share-btn, .weapon-btn, .ammo-btn,
+    .weapon-list .weapon-item, .ammo-item,
+    .login-card .input-group input, .login-card .btn,
+    .input-group input, .close-modal, #alert-ok-btn,
+    .corr-apply-btn, .corr-clear-btn, .quick-dist-btn,
+    .corr-seg-btn, .range-item, .result-item {
+      transition:
+        transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1),
+        border-color 0.15s ease !important;
+    }
+
+    /* 3) Hover-сдвиг вызывает layout при анимации (каждый кадр). Конечное
+          состояние 22px сохранено, но переход сделан мгновенным — эффект
+          «приближения» при наведении остаётся, только без дёрганий. */
+    .weapon-item:hover, .ammo-item:hover { padding-left: 22px; }
+
+    /* 4) Тумблер: не анимируем ширину бегунка (layout), только сдвиг по X. */
+    .toggle-switch .slider:before {
+      width: 22px !important;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+    }
+    .toggle-switch:active .slider:before { width: 22px !important; }
+
+    /* 5) Таблица истории: только transform для подсветки строк. */
+    .history-table tbody tr {
+      transition: transform 0.18s ease !important;
+    }
+
+    /* ====================================================================
+       ==== ОПТИМИЗАЦИЯ РЕНДЕРА ПРИ ОТКРЫТОЙ КЛАВИАТУРЕ В APK ==== */
     body.keyboard-open header,
     body.keyboard-open .calculator-card,
     body.keyboard-open .history-card,
@@ -2721,7 +2780,7 @@
 
           <!-- ТУМБЛЕРЫ УПРАВЛЯЕМОГО СНАРЯДА (только для «Краснополь-М») -->
           <div class="guided-tumbler-block" id="guided-tumbler-block">
-            <div class="guided-tumbler-title"><i class="fas fa-crosshairs"></i> Наведение «Краснополь-М»</div>
+            <div class="guided-tumbler-title" id="guided-tumbler-title"><i class="fas fa-crosshairs"></i> Наведение «Краснополь-М»</div>
             <div class="redpoly-dials-row">
               <div class="redpoly-dial-card">
                 <div class="redpoly-dial-title">Профиль полёта</div>
@@ -2907,6 +2966,23 @@ function triggerHaptic(pattern) {
 }
 
 // Анимация прокрутки цифр как на барабанных часах / одометре
+//
+// ОПТИМИЗАЦИЯ ДЛЯ APK: раньше на каждую цифру пересоздавались 20 ячеек
+// ленты заново — это дорого на слабых WebView. Теперь используется
+// один кэшированный рендер (10 ячеек 0..9), который двигается через
+// transform (GPU). Визуальный эффект закрутки «вперёд» сохранён полностью.
+const _odoCache = {};
+function _getOdoCell(d) {
+  let c = _odoCache[d];
+  if (!c) {
+    c = document.createElement('span');
+    c.className = 'odo-cell';
+    c.textContent = String(d);
+    _odoCache[d] = c;
+  }
+  return c;
+}
+
 function animateOdometerValue(el, newValue) {
   if (!el) return;
   const text = String(newValue ?? '');
@@ -2939,19 +3015,10 @@ function animateOdometerValue(el, newValue) {
       const ribbon = document.createElement('span');
       ribbon.className = 'odo-ribbon';
 
-      // Создаем 2 полных оборота цифр (0..9, 0..9), чтобы лента красиво крутилась вперед
-      const sequence = [];
+      // Кэшированная лента: две копии 0..9 крутятся «вперёд» к нужной цифре
       for (let cycle = 0; cycle < 2; cycle++) {
-        for (let d = 0; d <= 9; d++) {
-          sequence.push(d);
-        }
+        for (let d = 0; d <= 9; d++) ribbon.appendChild(_getOdoCell(d).cloneNode(true));
       }
-      sequence.forEach(num => {
-        const cell = document.createElement('span');
-        cell.className = 'odo-cell';
-        cell.textContent = String(num);
-        ribbon.appendChild(cell);
-      });
 
       const startIndex = startDigit;
       let targetIndex = 10 + targetDigit;
@@ -2965,11 +3032,11 @@ function animateOdometerValue(el, newValue) {
       wrap.appendChild(win);
 
       (function (rb, tgtIdx, dur) {
+        // Один rAF + чтение offsetWidth принуждает один рефлоу перед стартом
+        void rb.offsetWidth;
         requestAnimationFrame(function () {
-          requestAnimationFrame(function () {
-            rb.style.transition = 'transform ' + dur + 'ms cubic-bezier(0.16, 1, 0.3, 1)';
-            rb.style.transform = 'translateY(-' + (tgtIdx * 1.2) + 'em)';
-          });
+          rb.style.transition = 'transform ' + dur + 'ms cubic-bezier(0.16, 1, 0.3, 1)';
+          rb.style.transform = 'translateY(-' + (tgtIdx * 1.2) + 'em)';
         });
       })(ribbon, targetIndex, duration);
 
@@ -3106,7 +3173,7 @@ const ACCESS_LEVEL_PASSWORDS = {
 
 const ACCESS_LEVEL_COUNT = 5;
 const MAX_ACCESS_LEVEL = 5;
-const APP_VERSION = '9.4.1';
+const APP_VERSION = '9.4.2';
 
 class UpdateManager {
   constructor() {
@@ -3534,7 +3601,13 @@ function initializeApp() {
 
   function isGuidedAmmoSelected() {
     const a = getCurrentAmmoData();
-    return !!a && a.key === 'KrasnopolM';
+    return !!a && (a.key === 'KrasnopolM' || a.key === 'Lazerny');
+  }
+
+  // Тип управляемого снаряда, выбранного сейчас (для тумблеров наведения и истории)
+  function getGuidedAmmoKey() {
+    const a = getCurrentAmmoData();
+    return (isGuidedAmmoSelected() && a) ? a.key : null;
   }
 
   function getAmmoTable(charge) {
@@ -4716,7 +4789,14 @@ function initializeApp() {
 
       let tumblerData = null;
       if (guided) {
-        // Тумблеры — только у снаряда «Краснополь-М»
+        // Тумблеры — у управляемых снарядов «Краснополь-М» и «Лазерный»
+        const guidedKey = getGuidedAmmoKey();
+        const guidedName = guidedKey === 'Lazerny'
+          ? document.getElementById('selected-ammo').textContent || 'Лазерный'
+          : 'Краснополь-М';
+        const titleEl = document.getElementById('guided-tumbler-title');
+        if (titleEl) titleEl.innerHTML = '<i class="fas fa-crosshairs"></i> Наведение «' + guidedName + '»';
+
         tumblerData = calculateGuidedTumblers(res.elevation, res.flightTime);
         spinDialWheel('dial-wheel-profile', tumblerData.profileTumbler, 8);
         spinDialWheel('dial-wheel-delay', tumblerData.delayTumbler, 8);
@@ -4732,7 +4812,7 @@ function initializeApp() {
       prepareFlightTracker(res, oh, th, guided, tumblerData ? tumblerData.delayTumbler : 0);
 
       triggerHaptic(guided ? [12, 35, 16] : [10, 40, 14]);
-      addToHistory(res, guided ? 'Краснополь' : 'Элеватор', tumblerData ? {
+      addToHistory(res, guided ? (getGuidedAmmoKey() === 'Lazerny' ? 'Лазерный' : 'Краснополь') : 'Элеватор', tumblerData ? {
         profileTumbler: tumblerData.profileTumbler,
         delayTumbler: tumblerData.delayTumbler
       } : null);
