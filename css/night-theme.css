@@ -136,6 +136,15 @@ body.theme-switching #bg-day, body.theme-switching #bg-night {
   border-color: rgba(255, 255, 255, 0.14) !important;
   color: #e7e7e9 !important;
 }
+.night-theme .vuak-btn {
+  background: rgba(52, 52, 58, 0.85) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  color: #e7e7e9 !important;
+}
+.night-theme .vuak-btn:active {
+  background: #00BFFF !important;
+  color: #101013 !important;
+}
 .night-theme .weapon-btn {
   background: rgba(22, 22, 25, 0.95) !important;
   color: #ffffff !important;
