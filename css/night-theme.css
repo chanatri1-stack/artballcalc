@@ -65,7 +65,7 @@ body.theme-switching #bg-day, body.theme-switching #bg-night {
   --primary: #e4e4e8 !important;
   --border: #56565c !important;
   --secondary: #6e6e74 !important;
-  --card-bg: rgba(28, 28, 31, 0.8) !important;
+  --card-bg: rgba(28, 28, 31, 0.67) !important;
   color: #eeeeef !important;
 }
 .night-theme body { color: #eeeeef; }
@@ -84,7 +84,7 @@ body.theme-switching #bg-day, body.theme-switching #bg-night {
 .night-theme .empty-state,
 .night-theme h1,
 .night-theme header {
-  background: rgba(28, 28, 31, 0.82) !important;
+  background: rgba(28, 28, 31, 0.67) !important;
   border-color: rgba(255, 255, 255, 0.14) !important;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35) !important;
 }
@@ -92,7 +92,7 @@ body.theme-switching #bg-day, body.theme-switching #bg-night {
   background: transparent !important;
   box-shadow: none !important;
 }
-.night-theme .modal-content { background: rgba(16, 16, 18, 0.97) !important; }
+.night-theme .modal-content { background: rgba(16, 16, 18, 0.92) !important; }
 
 /* Собственное окно уведомлений в ночной теме */
 .night-theme #alert-modal h3 { color: #e8e8ea !important; }
@@ -175,10 +175,14 @@ body.theme-switching #bg-day, body.theme-switching #bg-night {
 .night-theme .login-card .status.loading,
 .night-theme .range-item .charge,
 .night-theme .form-grid label,
-.night-theme .fieldlabel,
-.night-theme footer {
+.night-theme .fieldlabel {
   color: #a2a2a7 !important;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5) !important;
+}
+.night-theme footer,
+.night-theme .version-info {
+  color: #e6e6ea !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8) !important;
 }
 
 /* Поля ввода -> тёмные, светлый текст и placeholder */
@@ -269,66 +273,9 @@ body.theme-switching #bg-day, body.theme-switching #bg-night {
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6) !important;
 }
 
-/* Плавные переходы цветов/тени в ночной теме (день -> ночь) */
-.night-theme .login-card,
-.night-theme .update-card,
-.night-theme .loading-card,
-.night-theme .calculator-card,
-.night-theme .history-card,
-.night-theme .modal-content,
-.night-theme header,
-.night-theme .results,
-.night-theme .range-item,
-.night-theme .result-item,
-.night-theme .history-table,
-.night-theme .restart-section,
-.night-theme .toggle-container,
-.night-theme .charge-ranges,
-.night-theme .weapon-list,
-.night-theme .weapon-btn,
-.night-theme .weapon-item,
-.night-theme input,
-.night-theme select,
-.night-theme textarea,
-.night-theme .btn,
-.night-theme .share-btn,
-.night-theme #qr-link-display,
-.night-theme #alert-ok-btn,
-.night-theme #alert-confirm-btn,
-.night-theme #alert-cancel-btn {
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
-}
-
-/* Переход цветов в ОБЕ стороны (день <-> ночь) */
-body.theme-switching .login-card,
-body.theme-switching .update-card,
-body.theme-switching .loading-card,
-body.theme-switching .calculator-card,
-body.theme-switching .history-card,
-body.theme-switching .modal-content,
-body.theme-switching header,
-body.theme-switching .results,
-body.theme-switching .range-item,
-body.theme-switching .result-item,
-body.theme-switching .history-table,
-body.theme-switching .restart-section,
-body.theme-switching .toggle-container,
-body.theme-switching .charge-ranges,
-body.theme-switching .weapon-list,
-body.theme-switching .weapon-btn,
-body.theme-switching .weapon-item,
-body.theme-switching input,
-body.theme-switching select,
-body.theme-switching textarea,
-body.theme-switching .btn,
-body.theme-switching .share-btn,
-body.theme-switching #qr-link-display,
-body.theme-switching #alert-ok-btn,
-body.theme-switching #alert-confirm-btn,
-body.theme-switching #alert-cancel-btn {
-  transition: none !important;
-  background-color: initial !important;
-  border-color: initial !important;
-  color: initial !important;
-  box-shadow: initial !important;
-}
+/* Переключение темы (день <-> ночь) происходит мгновенно, БЕЗ плавной
+   перекраски фонов и без кроссфейда картинок. Раньше здесь стоял
+   `transition: background-color 0.2s` на десятках элементов и обнуление
+   `background-color: initial` на кадр — это давало подлагивание и «мигание»
+   прозрачности карточек при переходе в тёмную тему. Теперь тема меняется
+   сразу, анимация фона не гоняется. */

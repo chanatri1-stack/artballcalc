@@ -29,7 +29,7 @@
       --light: #f4f9f9;
       --dark: #0d1b2a;
       --border: #adb5bd;
-      --card-bg: rgba(255, 255, 255, 0.7);
+      --card-bg: rgba(255, 255, 255, 0.67);
       --red-poly: #b23b2c;
       --orange: #f4a261;
       --app-height: 100vh;
@@ -1154,10 +1154,11 @@
     
     footer {
       text-align: center;
-      color: rgba(255, 255, 255, 0.6);
+      color: rgba(255, 255, 255, 0.85);
       font-size: 0.75rem;
       margin-top: 16px;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+      font-weight: 600;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
     }
     
     .badge {
@@ -1328,11 +1329,12 @@
     
     .version-info {
       text-align: center;
-      color: rgba(255, 255, 255, 0.5);
-      font-size: 0.7rem;
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 0.72rem;
       padding: 8px 0 4px 0;
       letter-spacing: 0.5px;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+      font-weight: 600;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
     }
     
     /* --- Собственное окно уведомлений (вместо системного alert) --- */
@@ -2389,17 +2391,18 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* 1) Нативный blur дорого обходится в WebView: замена на непрозрачную
-          подложку того же цвета — эффект «матовости» невооружённым глазом
-          тот же, но без перерисовки каждого кадра. */
+    /* 1) Нативный blur дорого обходится в WebView: убираем blur, но НЕ делаем
+          окно входа плотным отдельно — иначе при фокусе в поле (`keyboard-open`)
+          фон скачет между 0.97 и 0.67. Входное окно теперь использует тот же
+          --card-bg, что и остальные карточки, чтобы плотность не менялась. */
     .login-card,
     .modal-content,
     .modal {
       backdrop-filter: none !important;
       -webkit-backdrop-filter: none !important;
     }
-    .login-card { background: rgba(255, 255, 255, 0.97) !important; }
-    body.night-theme .login-card { background: rgba(28, 28, 31, 0.985) !important; }
+    .login-card { background: var(--card-bg) !important; }
+    body.night-theme .login-card { background: var(--card-bg) !important; }
     .modal { background: rgba(0, 0, 0, 0.65) !important; }
     .modal-content { background: rgba(255, 255, 255, 0.985) !important; }
     body.night-theme .modal-content { background: rgba(16, 16, 18, 0.99) !important; }
@@ -2443,14 +2446,14 @@
     body.keyboard-open .login-card {
       backdrop-filter: none !important;
       -webkit-backdrop-filter: none !important;
-      background: rgba(244, 249, 249, 0.95) !important;
+      background: rgba(244, 249, 249, 0.67) !important;
     }
 
     body.night-theme.keyboard-open header,
     body.night-theme.keyboard-open .calculator-card,
     body.night-theme.keyboard-open .history-card,
     body.night-theme.keyboard-open .login-card {
-      background: rgba(28, 28, 31, 0.95) !important;
+      background: rgba(28, 28, 31, 0.67) !important;
     }
   </style>
   
@@ -3173,7 +3176,7 @@ const ACCESS_LEVEL_PASSWORDS = {
 
 const ACCESS_LEVEL_COUNT = 5;
 const MAX_ACCESS_LEVEL = 5;
-const APP_VERSION = '9.4.3';
+const APP_VERSION = '9.4.4';
 
 class UpdateManager {
   constructor() {

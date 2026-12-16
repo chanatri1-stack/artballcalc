@@ -16,25 +16,15 @@ function computeNightState() {
 function applyDayNightTheme() {
     var night = computeNightState();
     var bodyEl = document.body;
+    var bgNightEl = document.getElementById('bg-night');
+    var bgDayEl = document.getElementById('bg-day');
 
-    // Add theme-switching class for instant transition, then toggle night-theme,
-    // then remove theme-switching after requestAnimationFrame
-    if (bodyEl.classList.contains('night-theme') !== night) {
-        bodyEl.classList.add('theme-switching');
-        bodyEl.classList.toggle('night-theme', night);
-        // Remove theme-switching after next animation frame to allow instant toggle
-        requestAnimationFrame(() => {
-            bodyEl.classList.remove('theme-switching');
-        });
-    } else {
-        // If no transition needed, just toggle directly
-        bodyEl.classList.toggle('night-theme', night);
-    }
+    // Мгновенное переключение класса темы (без промежуточных кадров),
+    // чтобы не было подлагивания при переходе в тёмную тему.
+    bodyEl.classList.toggle('night-theme', night);
 
-    var nightEl = document.getElementById('bg-night');
-    var dayEl   = document.getElementById('bg-day');
-    if (nightEl) nightEl.style.opacity = night ? '1' : '0';
-    if (dayEl)   dayEl.style.opacity   = night ? '0' : '1';
+    if (bgNightEl) bgNightEl.style.opacity = night ? '1' : '0';
+    if (bgDayEl)   bgDayEl.style.opacity   = night ? '0' : '1';
 
     // Тумблер всегда отражает фактическое состояние темы,
     // в том числе когда ночная тема включена автоматически (21:00-07:00)
