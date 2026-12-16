@@ -1143,6 +1143,104 @@
       padding: 16px;
       border: 1px solid rgba(255, 255, 255, 0.2);
     }
+
+    /* ==== КНОПКА «СТАТЬИ ВУАК» ==== */
+    .vuak-btn {
+      width: 100%;
+      margin-top: 14px;
+      padding: 13px 16px;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 40px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.15s ease !important;
+    }
+    .vuak-btn:active { transform: scale(0.96); }
+
+    /* ==== МОДАЛЬНОЕ ОКНО СТАТЕЙ ВУАК ==== */
+    #vuak-modal { z-index: 2050; }
+    #vuak-modal .modal-content {
+      background: rgba(255, 255, 255, 0.98);
+      max-width: 92%;
+      width: 460px;
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      max-height: 80vh;
+    }
+    #vuak-modal h3 {
+      color: var(--primary);
+      font-size: 1.05rem;
+      text-align: center;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      flex-shrink: 0;
+    }
+    .vuak-body {
+      flex: 1 1 auto;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 0 -6px;
+      padding: 2px 10px 8px;
+    }
+    .vuak-note {
+      background: rgba(237, 242, 247, 0.75);
+      border-left: 4px solid var(--secondary);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+      color: var(--primary);
+      font-weight: 600;
+      text-align: center;
+    }
+    .vuak-article {
+      background: rgba(248, 249, 250, 0.8);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      border: 1px solid rgba(206, 212, 218, 0.4);
+    }
+    .vuak-article .vuak-article-title {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--danger);
+      margin-bottom: 4px;
+      display: block;
+    }
+    .vuak-article .vuak-article-desc {
+      font-size: 0.87rem;
+      line-height: 1.45;
+      color: var(--primary);
+    }
+    #vuak-modal .close-modal {
+      flex-shrink: 0;
+      margin-top: 12px;
+    }
+
+    /* Ночная тема для окна ВУАК */
+    body.night-theme #vuak-modal .modal-content { background: rgba(18, 18, 21, 0.98) !important; }
+    body.night-theme #vuak-modal h3 { color: #e8e8ea !important; }
+    body.night-theme .vuak-note {
+      background: rgba(48, 48, 53, 0.7) !important;
+      border-left-color: #888890 !important;
+      color: #e8e8ea !important;
+    }
+    body.night-theme .vuak-article {
+      background: rgba(38, 38, 43, 0.85) !important;
+      border-color: rgba(255, 255, 255, 0.12) !important;
+    }
+    body.night-theme .vuak-article .vuak-article-title { color: #f47d6a !important; }
+    body.night-theme .vuak-article .vuak-article-desc { color: #e4e4e8 !important; }
     
     .restart-section h3 { 
       color: var(--primary); 
@@ -2909,6 +3007,11 @@
             <tbody id="history-table-body"></tbody>
           </table>
         </div>
+
+        <button type="button" class="vuak-btn" id="vuak-btn">
+          <i class="fas fa-scale-balanced"></i> Статьи ВУАК
+        </button>
+
         <div class="restart-section">
           <h3><i class="fas fa-power-off"></i> Перезапуск</h3>
           <button class="btn" id="full-restart">Полный сброс</button>
@@ -2951,6 +3054,86 @@
       <button class="close-modal btn-danger" id="alert-confirm-btn" style="display:none;">Удалить</button>
       <button class="close-modal btn-cancel" id="alert-cancel-btn" style="display:none;">Отмена</button>
     </div>
+  </div>
+</div>
+
+<!-- СТАТЬИ ВУАК: ВОЗМОЖНЫЕ СТАТЬИ ЗА ПОРАЖЕНИЕ СВОИХ -->
+<div id="vuak-modal" class="modal">
+  <div class="modal-content">
+    <h3><i class="fas fa-scale-balanced"></i> Возможные статьи за поражение своих</h3>
+    <div class="vuak-body">
+      <div class="vuak-note">Нарушение правил обращения с оружием и применения его по своим силам — возможные статьи за поражение своих:</div>
+
+      <div class="vuak-article"><span class="vuak-article-title">Статья 63.4.1.</span><div class="vuak-article-desc">Нарушение правил обращения с оружием, боеприпасами, взрывчатыми или иными веществами и предметами, представляющими повышенную опасность для окружающих, повлекшее по неосторожности причинение тяжкого вреда здоровью человека, уничтожение военной техники либо иные тяжкие последствия — ограничение на использование оружия и предметов, представляющих опасность для окружающих, на срок до 30 месяцев и/или штраф от $250 до $550, или тюремное заключение данного подразделения сроком до 20 месяцев.</div></div>
+
+      <div class="vuak-article"><span class="vuak-article-title">Статья 63.4.2.</span><div class="vuak-article-desc">Нарушение правил обращения с оружием и предметами повышенной опасности, повлекшее по неосторожности смерть или ранение (агонию) одного человека — тюремное заключение от 15 до 45 месяцев и штраф от $500 до $1500.</div></div>
+
+      <div class="vuak-article"><span class="vuak-article-title">Статья 63.4.3.</span><div class="vuak-article-desc">Нарушение правил обращения с оружием и предметами повышенной опасности, повлекшее по неосторожности смерть или ранение (агонию) двух или более лиц — тюремное заключение от 25 до 60 месяцев и штраф от $1500 до $4000.</div></div>
+
+      <div class="vuak-article"><span class="vuak-article-title">Статья 16.</span><div class="vuak-article-desc">Убийство по неосторожности — тюремное заключение от 10 до 20 месяцев.</div></div>
+
+      <div class="vuak-article"><span class="vuak-article-title">Статья 28.</span><div class="vuak-article-desc">Убийство военнослужащего РФ — тюремное заключение от 30 до 60 месяцев.</div></div>
+
+      <div class="vuak-article"><span class="vuak-article-title">Статья 27.</span><div class="vuak-article-desc">Ранение (приведение в агонию) военнослужащего РФ — тюремное заключение от 15 до 60 месяцев.</div></div>
+
+      <div class="vuak-article"><span class="vuak-article-title">Статья 25.</span><div class="vuak-article-desc">Нанесение умышленного вреда здоровью военнослужащему РФ — тюремное заключение от 10 до 30 месяцев.</div></div>
+
+      <div class="vuak-article"><span class="vuak-article-title">Статья 17.</span><div class="vuak-article-desc">Покушение на убийство — тюремное заключение от 10 до 20 месяцев.</div></div>
+
+      <div class="vuak-article"><span class="vuak-article-title">Статья 39.3 (ч. 2).</span><div class="vuak-article-desc">Насильственные действия в отношении начальника (с применением оружия или причинением тяжкого/средней тяжести вреда здоровью) — тюремное заключение от 30 до 50 месяцев и штраф от $10000 до $15000.</div></div>
+
+      <div class="vuak-article"><span class="vuak-article-title">Статья 39.3 (ч. 3).</span><div class="vuak-article-desc">Насильственные действия в отношении начальника в период военного положения, в военное время или в условиях ведения боевых действий — тюремное заключение от 60 до 80 месяцев и штраф от $15000 до $20000.</div></div>
+
+      <div class="vuak-article"><span class="vuak-article-title">Статья 37.</span><div class="vuak-article-desc">Уничтожение или повреждение военной техники и/или военного имущества РФ — тюремное заключение от 10 до 20 месяцев и штраф в размере ремонта или восстановления т/с и/или военного имущества.</div></div>
+
+      <div class="vuak-article"><span class="vuak-article-title">Статья 37.1 (ч. 1).</span><div class="vuak-article-desc">Уничтожение или повреждение военного имущества по неосторожности, повлекшее тяжкие последствия — тюремное заключение от 10 до 20 месяцев или штраф от $300 до $500 и/или дисциплинарное взыскание.</div></div>
+
+      <div class="vuak-article"><span class="vuak-article-title">Статья 37.1 (ч. 2).</span><div class="vuak-article-desc">Уничтожение или повреждение военного имущества по неосторожности в период военного положения, в военное время или в условиях ведения боевых действий — тюремное заключение от 10 до 20 месяцев и штраф от $300 до $500.</div></div>
+
+      <div class="vuak-article"><span class="vuak-article-title">Статья 55.1.</span><div class="vuak-article-desc">Халатность (неисполнение или ненадлежащее исполнение должностным лицом/командиром своих обязанностей, повлекшее крупный ущерб или существенное нарушение прав военнослужащих) — тюремное заключение от 20 до 35 месяцев и штраф от $100 до $2000.</div></div>
+
+      <div class="vuak-article"><span class="vuak-article-title">Статья 55.2.</span><div class="vuak-article-desc">Халатность, повлекшая причинение особо крупного ущерба — лишение свободы от 25 до 40 месяцев и/или штраф от $150 до $3000.</div></div>
+
+      <div class="vuak-article"><span class="vuak-article-title">Статья 55.3.</span><div class="vuak-article-desc">Халатность, повлекшая по неосторожности причинение тяжкого вреда здоровью или смерть одного или более лиц — лишение свободы от 30 до 50 месяцев и/или штраф от $200 до $4000.</div></div>
+
+      <div class="vuak-article"><span class="vuak-article-title">Статья 15.</span><div class="vuak-article-desc">Убийство мирного гражданского — тюремное заключение от 10 до 60 месяцев.</div></div>
+
+      <div class="vuak-article"><span class="vuak-article-title">Статья 14.</span><div class="vuak-article-desc">Ранение (приведение в агонию) мирного гражданского — тюремное заключение от 10 до 60 месяцев.</div></div>
+
+      <div class="vuak-article"><span class="vuak-article-title">Статья 13.</span><div class="vuak-article-desc">Нанесение вреда здоровью мирным гражданам — тюремное заключение от 10 до 20 месяцев или штраф от $150 до $500.</div></div>
+
+      <div class="vuak-article"><span class="vuak-article-title">Статья 50.</span><div class="vuak-article-desc">Намеренная порча гражданской техники РФ и/или гражданской техники мирных жителей — тюремное заключение от 10 до 15 месяцев и штраф от $80 до $500.</div></div>
+
+      <div class="vuak-article"><span class="vuak-article-title">Статья 39.1 (ч. 1).</span><div class="vuak-article-desc">Неисполнение приказа начальника, причинившее существенный вред интересам службы — тюремное заключение от 10 до 20 месяцев и штраф от $1000 до $2000.</div></div>
+
+      <div class="vuak-article"><span class="vuak-article-title">Статья 39.1 (ч. 2).</span><div class="vuak-article-desc">Неисполнение приказа, повлекшее тяжкие последствия — тюремное заключение от 25 до 40 месяцев и штраф от $5000 до $10000.</div></div>
+
+      <div class="vuak-article"><span class="vuak-article-title">Статья 39.1 (ч. 3).</span><div class="vuak-article-desc">Неисполнение приказа в период военного положения, в военное время или в условиях ведения боевых действий — тюремное заключение от 30 до 60 месяцев и штраф от $7000 до $12000.</div></div>
+
+      <div class="vuak-article"><span class="vuak-article-title">Статья 39.1 (ч. 4).</span><div class="vuak-article-desc">Неисполнение приказа в условиях ведения боевых действий, повлекшее тяжкие последствия — тюремное заключение от 50 до 120 месяцев и штраф от $13000 до $20000.</div></div>
+
+      <div class="vuak-article"><span class="vuak-article-title">Статья 39.1 (ч. 5).</span><div class="vuak-article-desc">Неисполнение приказа вследствие небрежного либо недобросовестного отношения к службе, повлекшее тяжкие последствия — тюремное заключение от 30 до 40 месяцев и штраф от $2000 до $15000.</div></div>
+
+      <div class="vuak-article"><span class="vuak-article-title">Статья 63.3.</span><div class="vuak-article-desc">Ношение и использование снаряжения или вооружения, не соответствующего специальности военнослужащего РФ при выполнении боевых задач — штраф от $250 до $550, и/или тюремное заключение от 10 до 15 суток, и/или дисциплинарная ответственность.</div></div>
+
+      <div class="vuak-article"><span class="vuak-article-title">Статья 63.2 (ч. 1).</span><div class="vuak-article-desc">Хранение/использование вооружения и снаряжения военнослужащими, не имеющими права на его использование — штраф от $50 до $1500 и/или дисциплинарная ответственность.</div></div>
+
+      <div class="vuak-article"><span class="vuak-article-title">Статья 56.1.</span><div class="vuak-article-desc">Превышение должностных полномочий (совершение должностным лицом действий, явно выходящих за пределы его полномочий) — тюремное заключение от 10 до 30 месяцев и штраф от $300 до $2500.</div></div>
+
+      <div class="vuak-article"><span class="vuak-article-title">Статья 56.2.</span><div class="vuak-article-desc">Превышение должностных полномочий с применением оружия или с причинением тяжких последствий — тюремное заключение от 15 до 40 месяцев, штраф от $300 до $3500 и лишение права занимать определенные должности сроком на 1 неделю.</div></div>
+
+      <div class="vuak-article"><span class="vuak-article-title">Статья 24.</span><div class="vuak-article-desc">Неоказание помощи и оставление в опасности гражданского и/или военнослужащего РФ — тюремное заключение от 10 до 20 месяцев или штраф от $50 до $300.</div></div>
+
+      <div class="vuak-article"><span class="vuak-article-title">Статья 62.</span><div class="vuak-article-desc">Мелкое хулиганство (включая стрельбу в общественном месте) — тюремное заключение от 10 до 15 месяцев и/или штраф от $50 до $150, и/или дисциплинарная ответственность.</div></div>
+
+      <div class="vuak-article"><span class="vuak-article-title">Статья 65.</span><div class="vuak-article-desc">Намеренное нанесение повреждений зданиям, инфраструктуре, земле в парках и вандализм — тюремное заключение от 10 до 20 месяцев и/или штраф от $50 до $150.</div></div>
+
+      <div class="vuak-article"><span class="vuak-article-title">Статья 57.</span><div class="vuak-article-desc">Организация террористического акта, а также участие в нем — тюремное заключение от 15 до 60 месяцев.</div></div>
+
+      <div class="vuak-article"><span class="vuak-article-title">Статья 73.</span><div class="vuak-article-desc">Диверсия — тюремное заключение от 30 до 60 месяцев.</div></div>
+
+    </div>
+    <button class="close-modal" id="vuak-ok-btn">Понятно</button>
   </div>
 </div>
 
@@ -3176,7 +3359,7 @@ const ACCESS_LEVEL_PASSWORDS = {
 
 const ACCESS_LEVEL_COUNT = 5;
 const MAX_ACCESS_LEVEL = 5;
-const APP_VERSION = '9.4.4';
+const APP_VERSION = '9.4.5';
 
 class UpdateManager {
   constructor() {
@@ -5143,6 +5326,14 @@ window.closeQRModal = function() {
   closeModalAnimated(document.getElementById('qr-modal'));
 };
 
+// ==== ОКНО СТАТЕЙ ВУАК ====
+window.openVuakModal = function() {
+  openModalAnimated(document.getElementById('vuak-modal'));
+};
+window.closeVuakModal = function() {
+  closeModalAnimated(document.getElementById('vuak-modal'));
+};
+
 // ====================================================================
 // ==== СОБСТВЕННОЕ УВЕДОМЛЕНИЕ / ДИАЛОГ КАЛЬКУЛЯТОРА ====
 // ====================================================================
@@ -5202,6 +5393,12 @@ window.closeAppAlert = closeAppAlert;
   const alertModal = document.getElementById('alert-modal');
   const detailModal = document.getElementById('detail-modal');
   const qrModal = document.getElementById('qr-modal');
+  const vuakModal = document.getElementById('vuak-modal');
+
+  const vuakBtn = document.getElementById('vuak-btn');
+  const vuakOkBtn = document.getElementById('vuak-ok-btn');
+  if (vuakBtn) vuakBtn.addEventListener('click', openVuakModal);
+  if (vuakOkBtn) vuakOkBtn.addEventListener('click', closeVuakModal);
 
   if (okBtn) okBtn.addEventListener('click', closeAppAlert);
 
@@ -5214,7 +5411,7 @@ window.closeAppAlert = closeAppAlert;
   }
   if (cancelBtn) cancelBtn.addEventListener('click', closeAppAlert);
 
-  [alertModal, detailModal, qrModal].forEach(function (m) {
+  [alertModal, detailModal, qrModal, vuakModal].forEach(function (m) {
     if (!m) return;
     m.addEventListener('click', function (e) {
       const contentBox = m.querySelector('.modal-content');
@@ -5230,6 +5427,7 @@ window.closeAppAlert = closeAppAlert;
       if (alertModal && alertModal.style.display === 'flex') closeAppAlert();
       if (detailModal && detailModal.style.display === 'flex') closeModalAnimated(detailModal);
       if (qrModal && qrModal.style.display === 'flex') closeModalAnimated(qrModal);
+      if (vuakModal && vuakModal.style.display === 'flex') closeModalAnimated(vuakModal);
     }
   });
 })();
